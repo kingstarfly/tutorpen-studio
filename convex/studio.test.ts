@@ -168,6 +168,16 @@ describe('studio backend', () => {
         title: 'x',
       }),
     ).rejects.toThrow(/photo under 8 MB/);
+    // Another notebook cannot file, and so later delete, the same photo.
+    await open(t, other);
+    await expect(
+      t.mutation(api.files.addPhotoPage, {
+        demoKey: other,
+        storageId: photo,
+        title: 'copy',
+      }),
+    ).rejects.toThrow(/already in a notebook/);
+    expect(await t.run((ctx) => ctx.storage.getUrl(photo))).toBeTruthy();
     await t.mutation(api.files.removePhotoPage, { demoKey: judge, pageId });
     expect(
       (await t.query(api.studio.notebook, { demoKey: judge }))!.pages,

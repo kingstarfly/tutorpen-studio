@@ -38,6 +38,8 @@ describe('tutor moves', () => {
     expect(verdict.text).not.toContain('108');
     expect(checkAnswer(lessons.stickers, '108 stickers').correct).toBe(true);
     expect(checkAnswer(lessons.stickers, '').correct).toBe(false);
+    expect(checkAnswer(lessons.stickers, '10/8').correct).toBe(false);
+    expect(checkAnswer(lessons.stickers, '1 08').correct).toBe(false);
   });
 
   it('reads the bar without solving it', () => {
@@ -62,6 +64,8 @@ describe('tutor moves', () => {
     const text = readBar(l, done);
     expect(text).toMatch(/matches the story/);
     expect(text).not.toContain('108');
+    const extra = bar([...done.steps, { kind: 'shade', units: 2, label: '' }]);
+    expect(readBar(l, extra)).toMatch(/more shaded/);
   });
 
   it('rejects model wording that leaks numbers', () => {

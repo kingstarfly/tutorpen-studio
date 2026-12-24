@@ -1,4 +1,6 @@
 import { useMemo, useRef } from 'react';
+import { useQuery } from 'convex/react';
+import { api } from '../convex/_generated/api';
 import { Camera, ExternalLink, Trash2 } from 'lucide-react';
 import qrcode from 'qrcode-generator';
 import { lessonOf } from './Pages';
@@ -95,6 +97,7 @@ export function Rail({
   const lessonPages = notebook.pages.filter((p) => p.kind === 'lesson');
   const photos = notebook.pages.filter((p) => p.kind === 'photo');
   const link = parentUrl(notebook.shareCode);
+  const kept = useQuery(api.parent.following) ?? [];
   return (
     <nav className="rail" aria-label="Notebook">
       <header>
@@ -167,6 +170,21 @@ export function Rail({
           <ExternalLink size={16} /> Open Parent View
         </a>
       </section>
+
+      {kept.length > 0 && (
+        <section>
+          <h3>Notebooks you keep</h3>
+          {kept.map((n) => (
+            <a
+              key={n.shareCode}
+              className="rail-action"
+              href={parentUrl(n.shareCode)}
+            >
+              <ExternalLink size={16} /> {n.learnerName}’s notebook
+            </a>
+          ))}
+        </section>
+      )}
     </nav>
   );
 }
