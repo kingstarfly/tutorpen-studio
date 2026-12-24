@@ -290,6 +290,9 @@ function DeskStudio({ studio }: { studio: StudioState }) {
   const [railOpen, setRailOpen] = useState(true);
   const lastSurface = useRef<'page' | 'thinking'>('thinking');
   const { notebook, page, content } = studio;
+  useEffect(() => {
+    lastSurface.current = 'thinking';
+  }, [studio.pageId]);
   if (!notebook || !page) return null;
   const lesson = lessonOf(page);
   const stroke = (surface: 'page' | 'thinking', points: number[]) => {
