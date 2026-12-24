@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 20
     env:
       # Public client identifier of the shared dev deployment, not a secret.
-      VITE_CONVEX_URL: ${{ vars.VITE_CONVEX_URL }}
+      VITE_CONVEX_URL: ${{ vars.VITE_CONVEX_URL || 'https://tremendous-pelican-352.convex.cloud' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
