@@ -261,14 +261,14 @@ export const saveBars = mutation({
     await ctx.db.patch('pages', page._id, { bars: validBars(args.bars) });
     const move = args.move?.trim().slice(0, 160);
     if (!move) return;
-    const events = await ctx.db
+    const last = await ctx.db
       .query('events')
       .withIndex('by_page', (q) => q.eq('pageId', page._id))
-      .take(MAX_EVENTS);
-    const last = events.at(-1);
+      .order('desc')
+      .first();
     if (args.merge && last?.kind === 'bar' && last.text.startsWith('Shaded')) {
       await ctx.db.patch('events', last._id, { text: move });
-    } else if (events.length < MAX_EVENTS) {
+    } else {
       await log(ctx, page, { kind: 'bar', text: move, assisted: false });
     }
   },
@@ -286,10 +286,13 @@ export const submitAnswer = mutation({
     const lesson = lessons[page.lesson];
     const answer = args.answer.trim().slice(0, 40);
     const verdict = checkAnswer(lesson, answer);
-    const events = await ctx.db
-      .query('events')
-      .withIndex('by_page', (q) => q.eq('pageId', page._id))
-      .take(MAX_EVENTS);
+    const events = (
+      await ctx.db
+        .query('events')
+        .withIndex('by_page', (q) => q.eq('pageId', page._id))
+        .order('desc')
+        .take(MAX_EVENTS)
+    ).reverse();
     // Help only counts against the current attempt.
     const lastRetry = events.findLastIndex((e) => e.kind === 'retry');
     const helped = events
