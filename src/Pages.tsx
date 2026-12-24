@@ -133,7 +133,11 @@ export function ThinkingSheet({
   const lesson = lessonOf(page);
   const bars: Bar[] = inkProps.content?.bars ?? [];
   return (
-    <article className="page thinking-page" aria-label="Thinking sheet">
+    <article
+      className="page thinking-page"
+      aria-label="Thinking sheet"
+      aria-busy={!inkProps.content}
+    >
       <div className="page-inner">
         <p className="eyebrow">THINKING SHEET / LIVE</p>
         <h2 className="paper-heading">Show the whole.</h2>

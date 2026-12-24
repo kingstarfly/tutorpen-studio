@@ -135,6 +135,9 @@ test.describe('desktop open-book studio', () => {
     await expect(
       page.getByRole('heading', { name: 'A new page. Your turn.' }),
     ).toBeVisible();
+    await expect(
+      page.getByRole('article', { name: 'Thinking sheet' }),
+    ).toHaveAttribute('aria-busy', 'false');
     await page.getByRole('button', { name: 'Draw bar' }).click();
     const canvas = page.getByRole('group', { name: 'Bar model' });
     const box = (await canvas.boundingBox())!;
