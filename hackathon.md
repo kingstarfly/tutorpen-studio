@@ -1,6 +1,6 @@
 # TutorPen Studio · Build Break submission map
 
-**Live:** LIVE_URL (opens straight into Judge Demo: no sign-in, no passphrase)
+**Live:** https://tutorpen-studio.xingxiang-personal.workers.dev (opens straight into Judge Demo: no sign-in, no passphrase)
 
 TutorPen Studio is an open-book learning studio for Singapore primary maths. The left page is the pupil's own working, untouched. The right page is a live thinking sheet with a Singapore bar-model manipulative: draw and snap a bar, cut it into equal units, shade a part off, then cut again so that only the remaining units are subdivided. A parent watches the same spread update live on another device, with every entry marked "on their own" or "with the tutor".
 

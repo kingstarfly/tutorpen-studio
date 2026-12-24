@@ -11,6 +11,18 @@
         "VITE_WORKOS_CLIENT_ID": "${authEnv.WORKOS_CLIENT_ID}",
         "VITE_WORKOS_REDIRECT_URI": "http://localhost:5173/callback"
       }
+    },
+    "prod": {
+      "environmentType": "production",
+      "configure": {
+        "redirectUris": [
+          "https://tutorpen-studio.xingxiang-personal.workers.dev/callback"
+        ],
+        "appHomepageUrl": "https://tutorpen-studio.xingxiang-personal.workers.dev",
+        "corsOrigins": [
+          "https://tutorpen-studio.xingxiang-personal.workers.dev"
+        ]
+      }
     }
   }
 }
