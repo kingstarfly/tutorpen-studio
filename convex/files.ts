@@ -11,7 +11,18 @@ const demoKey = v.optional(v.string());
 export const generateUploadUrl = mutation({
   args: { demoKey },
   handler: async (ctx, args) => {
-    await requireOwner(ctx, args.demoKey);
+    const owner = await requireOwner(ctx, args.demoKey);
+    const notebook = await ctx.db
+      .query('notebooks')
+      .withIndex('by_owner', (q) => q.eq('ownerKey', owner.key))
+      .first();
+    if (!notebook) throw new ConvexError('Open your notebook first.');
+    const pages = await ctx.db
+      .query('pages')
+      .withIndex('by_notebook', (q) => q.eq('notebookId', notebook._id))
+      .take(40);
+    if (pages.filter((p) => p.kind === 'photo').length >= MAX_PHOTOS)
+      throw new ConvexError('The photo queue is full. Remove a page first.');
     return await ctx.storage.generateUploadUrl();
   },
 });
@@ -24,6 +35,12 @@ export const addPhotoPage = mutation({
       .query('notebooks')
       .withIndex('by_owner', (q) => q.eq('ownerKey', owner.key))
       .first();
+    // A stored photo belongs to the one page it was filed under.
+    const filed = await ctx.db
+      .query('pages')
+      .withIndex('by_photo', (q) => q.eq('photoId', args.storageId))
+      .first();
+    if (filed) throw new ConvexError('That photo is already in a notebook.');
     const file = await ctx.db.system.get('_storage', args.storageId);
     const pages = notebook
       ? await ctx.db

@@ -54,7 +54,9 @@ export default defineSchema({
     status: v.union(v.literal('open'), v.literal('tried'), v.literal('solved')),
     attempt: v.number(),
     bars: v.array(bar),
-  }).index('by_notebook', ['notebookId']),
+  })
+    .index('by_notebook', ['notebookId'])
+    .index('by_photo', ['photoId']),
 
   // Ink. Points are a flat [x0, y0, x1, y1, ...] list in page-width units.
   strokes: defineTable({
