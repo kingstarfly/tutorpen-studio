@@ -3,6 +3,8 @@ import { AuthKitProvider, useAuth } from '@workos-inc/authkit-react';
 import { ConvexProviderWithAuthKit } from '@convex-dev/workos';
 import { ConvexProvider, ConvexReactClient, useConvexAuth } from 'convex/react';
 
+const RETURN_KEY = 'tutorpen-studio-return';
+
 // WorkOS AuthKit gives parents and students real accounts. It is optional at
 // runtime: with no client id the studio still opens straight into Judge Demo.
 type Account = {
@@ -42,7 +44,10 @@ function AccountBridge({ children }: { children: ReactNode }) {
       loading: isLoading,
       signedIn: isAuthenticated,
       name: user?.firstName ?? user?.email ?? null,
-      signIn: () => void signIn(),
+      signIn: () => {
+        sessionStorage.setItem(RETURN_KEY, window.location.pathname);
+        void signIn();
+      },
       signUp: () => void signUp(),
       signOut: () => void signOut({ returnTo: window.location.origin }),
     }),
@@ -69,7 +74,11 @@ export function StudioProviders({
       clientId={clientId}
       redirectUri={redirectUri}
       devMode
-      onRedirectCallback={() => window.history.replaceState({}, '', '/')}
+      onRedirectCallback={() => {
+        const back = sessionStorage.getItem(RETURN_KEY);
+        sessionStorage.removeItem(RETURN_KEY);
+        window.location.replace(back?.startsWith('/parent/') ? back : '/');
+      }}
     >
       <ConvexProviderWithAuthKit client={client} useAuth={useAuth}>
         <AccountBridge>{children}</AccountBridge>
