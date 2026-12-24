@@ -86,6 +86,9 @@ export function readBar(lesson: Lesson, bar: Bar | undefined): string {
   if (!secondRight) {
     return `The second shaded part is ${formatFraction(secondPart.share)} of what was left. The question says ${second.n}/${second.d} of the remainder.`;
   }
+  if (secondPart && rest.children[1]?.children.length) {
+    return `The story takes away two parts, and your bar has more shaded. Undo the last shading so the open units show what is left.`;
+  }
   return `Your bar matches the story. Count the small units: how many make the whole ${lesson.given.whole}, and how many are still open?`;
 }
 

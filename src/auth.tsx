@@ -77,7 +77,8 @@ export function StudioProviders({
       onRedirectCallback={() => {
         const back = sessionStorage.getItem(RETURN_KEY);
         sessionStorage.removeItem(RETURN_KEY);
-        window.location.replace(back?.startsWith('/parent/') ? back : '/');
+        if (back?.startsWith('/parent/')) window.location.replace(back);
+        else window.history.replaceState({}, '', '/');
       }}
     >
       <ConvexProviderWithAuthKit client={client} useAuth={useAuth}>
