@@ -139,7 +139,7 @@ export function ThinkingSheet({
         <h2 className="paper-heading">Show the whole.</h2>
         <BarBoard
           bars={bars}
-          onChange={onBars}
+          onChange={inkProps.content ? onBars : undefined}
           drawing={inkProps.tool === 'bar'}
           noun={lesson?.given.noun ?? ''}
         />
