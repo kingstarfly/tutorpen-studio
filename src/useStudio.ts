@@ -131,7 +131,7 @@ export function useStudio() {
         );
       }
     },
-    undoInk: (surface: 'page' | 'thinking') => {
+    undoInk: (surface?: 'page' | 'thinking') => {
       if (pageId)
         void run('studio.undoStroke', () =>
           undoStroke({ demoKey, pageId, surface }),

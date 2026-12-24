@@ -288,15 +288,10 @@ function DeskStudio({ studio }: { studio: StudioState }) {
   const [tool, setTool] = useState<Tool>('hand');
   const [ink, setInk] = useState<string>(INKS[0]);
   const [railOpen, setRailOpen] = useState(true);
-  const lastSurface = useRef<'page' | 'thinking'>('thinking');
   const { notebook, page, content } = studio;
-  useEffect(() => {
-    lastSurface.current = 'thinking';
-  }, [studio.pageId]);
   if (!notebook || !page) return null;
   const lesson = lessonOf(page);
   const stroke = (surface: 'page' | 'thinking', points: number[]) => {
-    lastSurface.current = surface;
     studio.stroke(surface, points, ink);
   };
   return (
@@ -357,7 +352,7 @@ function DeskStudio({ studio }: { studio: StudioState }) {
           bar
           onTool={setTool}
           onInk={setInk}
-          onUndo={() => studio.undoInk(lastSurface.current)}
+          onUndo={() => studio.undoInk()}
         />
         <div className="book" data-tool={tool}>
           <WorkedPage

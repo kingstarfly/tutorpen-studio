@@ -201,7 +201,7 @@ export const addStroke = mutation({
 });
 
 export const undoStroke = mutation({
-  args: { demoKey, pageId: v.id('pages'), surface },
+  args: { demoKey, pageId: v.id('pages'), surface: v.optional(surface) },
   handler: async (ctx, args) => {
     const { page } = await ownedPage(ctx, args.demoKey, args.pageId);
     const recent = await ctx.db
@@ -209,7 +209,9 @@ export const undoStroke = mutation({
       .withIndex('by_page', (q) => q.eq('pageId', page._id))
       .order('desc')
       .take(MAX_STROKES);
-    const last = recent.find((s) => s.surface === args.surface);
+    const last = recent.find(
+      (s) => !args.surface || s.surface === args.surface,
+    );
     if (last) await ctx.db.delete('strokes', last._id);
   },
 });
