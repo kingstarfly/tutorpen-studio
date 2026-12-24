@@ -35,15 +35,13 @@ export const context = internalQuery({
       );
     }
     const lesson = lessons[page.lesson];
-    const events = await ctx.db
-      .query('events')
-      .withIndex('by_page', (q) => q.eq('pageId', page._id))
-      .take(MAX_EVENTS);
-    if (events.length >= MAX_EVENTS) {
-      throw new ConvexError(
-        'This page has had a lot of help. Start a fresh attempt.',
-      );
-    }
+    const events = (
+      await ctx.db
+        .query('events')
+        .withIndex('by_page', (q) => q.eq('pageId', page._id))
+        .order('desc')
+        .take(MAX_EVENTS)
+    ).reverse();
     const sinceRetry = events.slice(
       events.findLastIndex((e) => e.kind === 'retry') + 1,
     );

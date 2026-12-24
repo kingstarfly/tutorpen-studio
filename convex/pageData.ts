@@ -31,6 +31,7 @@ export async function pageContent(ctx: QueryCtx, page: Doc<'pages'>) {
     ctx.db
       .query('events')
       .withIndex('by_page', (q) => q.eq('pageId', page._id))
+      .order('desc')
       .take(MAX_EVENTS),
   ]);
   return {
@@ -42,7 +43,7 @@ export async function pageContent(ctx: QueryCtx, page: Doc<'pages'>) {
       color: s.color,
       points: s.points,
     })),
-    events: events.map((e) => ({
+    events: events.reverse().map((e) => ({
       _id: e._id,
       at: e._creationTime,
       kind: e.kind,
