@@ -54,6 +54,7 @@ export const context = internalQuery({
           : readBar(lesson, page.bars[0]);
     return {
       lessonKey: lesson.key,
+      attempt: page.attempt,
       nudge,
       prompt: [
         '<pupil_page>',
@@ -94,11 +95,14 @@ export const record = internalMutation({
     demoKey,
     pageId: v.id('pages'),
     move,
+    attempt: v.number(),
     text: v.string(),
     source: v.union(v.literal('curated'), v.literal('model')),
   },
   handler: async (ctx, args) => {
     const { page } = await ownedPage(ctx, args.demoKey, args.pageId);
+    // A nudge that arrives after a fresh attempt began belongs to the old one.
+    if (page.attempt !== args.attempt) return;
     await ctx.db.insert('events', {
       notebookId: page.notebookId,
       pageId: page._id,
@@ -143,7 +147,7 @@ async function rephrase(
 export const ask = action({
   args: { demoKey, pageId: v.id('pages'), move },
   handler: async (ctx, args): Promise<{ source: 'curated' | 'model' }> => {
-    const { lessonKey, nudge, prompt } = await ctx.runQuery(
+    const { lessonKey, attempt, nudge, prompt } = await ctx.runQuery(
       internal.tutor.context,
       args,
     );
@@ -165,7 +169,12 @@ export const ask = action({
         // The curated nudge stands when the model is slow or unavailable.
       }
     }
-    await ctx.runMutation(internal.tutor.record, { ...args, text, source });
+    await ctx.runMutation(internal.tutor.record, {
+      ...args,
+      attempt,
+      text,
+      source,
+    });
     return { source };
   },
 });
