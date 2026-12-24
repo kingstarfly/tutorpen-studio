@@ -1,0 +1,44 @@
+{
+  "name": "tutorpen-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit && tsc --noEmit -p convex",
+    "format": "prettier --write src convex tests '*.ts' '*.json' '*.jsonc' index.html",
+    "format:check": "prettier --check src convex tests '*.ts' '*.json' '*.jsonc' index.html",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "deploy": "convex deploy --cmd 'pnpm build' && wrangler deploy"
+  },
+  "dependencies": {
+    "@convex-dev/workos": "^0.0.3",
+    "@sentry/react": "^11.29.0",
+    "@workos-inc/authkit-react": "^0.16.3",
+    "convex": "^1.52.0",
+    "lucide-react": "0.468.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@playwright/test": "1.56.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "convex-test": "^0.0.76",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "wrangler": "4.177.0"
+  }
+}
