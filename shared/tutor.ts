@@ -34,9 +34,10 @@ export function whyNote(lesson: Lesson): string {
 }
 
 export function checkAnswer(lesson: Lesson, raw: string): AnswerVerdict {
-  const value = Number(raw.replace(/[^0-9.\-]/g, ''));
-  if (raw.trim() === '' || Number.isNaN(value)) {
-    return { correct: false, text: 'Write a number so we can look at it together.' };
+  const match = /^(\d[\d,]*(?:\.\d+)?)\s*[a-z ]*\.?$/i.exec(raw.trim());
+  const value = match ? Number(match[1]!.replace(/,/g, '')) : NaN;
+  if (Number.isNaN(value)) {
+    return { correct: false, text: 'Write one number so we can look at it together.' };
   }
   if (value === lesson.answer) {
     return {
